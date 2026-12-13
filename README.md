@@ -12,10 +12,17 @@ A PHP package for creating consistent and beautiful console output with various 
 - **Badges**: Various colors and semantic types
 - **Separators**: Customizable width and characters
 - **Key-Value pairs**: With arrows and colors
-- **Timeline**: Multi-event display with custom connectors
+- **Timeline**: Multi-event display, horizontal or vertical, with custom connectors
 - **Loading animations**: Animated progress indicators with multiple styles and character sets
 
 ## 🔥 Installation
+
+### Requirements
+
+- PHP 8.1 to 8.4
+- `symfony/console` 5, 6 or 7
+
+### Composer
 
 ```bash
 composer require konradmichalik/console-style-kit
@@ -38,6 +45,7 @@ $style->badge('SUCCESS');
 Without colors, this prints:
 
 ```text
+
 ╷
 │ WARNING
 │ This is a warning message
@@ -54,7 +62,7 @@ Without colors, this prints:
 
 ```php
 $style->loading('Processing data', 3);
-$loading = $style->loading('Processing');
+$loading = $style->loading('Processing')->start();
 // ... do work
 $loading->stop();
 ```
@@ -68,11 +76,8 @@ $loading->stop();
 use ConsoleStyleKit\Elements\BlockquoteElement;
 use ConsoleStyleKit\Elements\RatingElement;
 use ConsoleStyleKit\Elements\BadgeElement;
-use ConsoleStyleKit\Elements\LoadingElement;
 use ConsoleStyleKit\Enums\BlockquoteType;
-use ConsoleStyleKit\Enums\RatingStyle;
 use ConsoleStyleKit\Enums\BadgeColor;
-use ConsoleStyleKit\Enums\LoadingCharacterSet;
 
 BlockquoteElement::create($style, 'Enhanced blockquote', BlockquoteType::WARNING)->render();
 RatingElement::circle($style, 5, 4, true)->render();
