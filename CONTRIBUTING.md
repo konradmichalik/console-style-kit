@@ -4,7 +4,7 @@ Thank you for considering contributing to this project! Every contribution is we
 
 ## Requirements
 
-- PHP >= 8.2
+- PHP 8.1 to 8.4
 - Composer >= 2.0
 
 ## Preparation
@@ -71,5 +71,7 @@ open .build/coverage/html/index.html
 After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing.
 
 All mentioned code quality tools will run automatically on every pull request for all supported PHP versions. For more details, see the relevant [workflows][1].
+
+When behaviour changes, update the affected documentation in the same pull request.
 
 [1]: .github/workflows
