@@ -15,7 +15,7 @@
 		"symfony/console": "^5.0 || ^6.0 || ^7.0"
 	},
 	"require-dev": {
-		"armin/editorconfig-cli": "^1.0 || ^2.0",
+		"armin/editorconfig-cli": "^1.8.2 || ^2.2.2",
 		"eliashaeussler/php-cs-fixer-config": "2.3.0",
 		"eliashaeussler/rector-config": "^3.0",
 		"ergebnis/composer-normalize": "^2.44",
