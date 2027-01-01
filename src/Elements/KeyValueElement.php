@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -36,6 +38,15 @@ class KeyValueElement extends AbstractStyleElement
     private ?string $keyColor = null;
     private string $separator = ': ';
 
+    public function __toString(): string
+    {
+        if ($this->keyColor) {
+            return "<fg={$this->keyColor};options=bold>{$this->key}</>{$this->separator}{$this->value}";
+        }
+
+        return "<options=bold>{$this->key}</>{$this->separator}{$this->value}";
+    }
+
     public function setKeyValue(string $key, string $value): self
     {
         $this->key = $key;
@@ -56,15 +67,6 @@ class KeyValueElement extends AbstractStyleElement
         $this->separator = $separator;
 
         return $this;
-    }
-
-    public function __toString(): string
-    {
-        if ($this->keyColor) {
-            return "<fg={$this->keyColor};options=bold>{$this->key}</>{$this->separator}{$this->value}";
-        }
-
-        return "<options=bold>{$this->key}</>{$this->separator}{$this->value}";
     }
 
     public static function create(SymfonyStyle $style, string $key, string $value, ?string $keyColor = null, bool $verboseOnly = false): self

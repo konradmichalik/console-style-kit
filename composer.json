@@ -16,9 +16,9 @@
 	},
 	"require-dev": {
 		"armin/editorconfig-cli": "^1.8.2 || ^2.2.2",
-		"eliashaeussler/php-cs-fixer-config": "2.4.0",
 		"eliashaeussler/rector-config": "^3.2",
 		"ergebnis/composer-normalize": "^2.44",
+		"konradmichalik/php-cs-fixer-preset": "^0.4",
 		"konradmichalik/php-doc-block-header-fixer": "^0.5",
 		"phpstan/phpstan": "^2.0",
 		"phpstan/phpstan-phpunit": "^2.0",

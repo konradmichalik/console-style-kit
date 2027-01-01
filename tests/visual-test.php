@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -43,16 +45,8 @@ declare(ticks=1);
 require_once __DIR__.'/../vendor/autoload.php';
 
 use ConsoleStyleKit\ConsoleStyleKit;
-use ConsoleStyleKit\Elements\BadgeElement;
-use ConsoleStyleKit\Elements\BlockquoteElement;
-use ConsoleStyleKit\Elements\KeyValueElement;
-use ConsoleStyleKit\Elements\LoadingElement;
-use ConsoleStyleKit\Elements\RatingElement;
-use ConsoleStyleKit\Elements\SeparatorElement;
-use ConsoleStyleKit\Elements\TimelineElement;
-use ConsoleStyleKit\Enums\BadgeColor;
-use ConsoleStyleKit\Enums\BlockquoteType;
-use ConsoleStyleKit\Enums\LoadingCharacterSet;
+use ConsoleStyleKit\Elements\{BadgeElement, BlockquoteElement, KeyValueElement, LoadingElement, RatingElement, SeparatorElement, TimelineElement};
+use ConsoleStyleKit\Enums\{BadgeColor, BlockquoteType, LoadingCharacterSet};
 use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -189,7 +183,7 @@ $keyValueData = [
     ['Version', '1.0.0'],
     ['Author', 'Konrad Michalik'],
     ['License', 'GPL-3.0-or-later'],
-    ['PHP', PHP_VERSION],
+    ['PHP', \PHP_VERSION],
 ];
 
 $style->text('🔸 Standard Key-Value:');

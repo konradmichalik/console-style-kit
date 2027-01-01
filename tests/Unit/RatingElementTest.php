@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,8 +53,8 @@ class RatingElementTest extends TestCase
         $element->setRating(5, 3)->setStyle(RatingStyle::CIRCLE)->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('●', $output);
-        $this->assertStringContainsString('○', $output);
+        self::assertStringContainsString('●', $output);
+        self::assertStringContainsString('○', $output);
     }
 
     public function testBarRating(): void
@@ -61,10 +63,10 @@ class RatingElementTest extends TestCase
         $element->setRating(5, 3)->setStyle(RatingStyle::BAR)->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('#', $output);
-        $this->assertStringContainsString('-', $output);
-        $this->assertStringContainsString('[', $output);
-        $this->assertStringContainsString(']', $output);
+        self::assertStringContainsString('#', $output);
+        self::assertStringContainsString('-', $output);
+        self::assertStringContainsString('[', $output);
+        self::assertStringContainsString(']', $output);
     }
 
     public function testFluentInterface(): void
@@ -72,23 +74,23 @@ class RatingElementTest extends TestCase
         $element = new RatingElement($this->style);
 
         $result = $element->setRating(5, 3);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setStyle(RatingStyle::CIRCLE);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setColorful(true);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
     }
 
     public function testStaticCreate(): void
     {
         $element = RatingElement::create($this->style, 5, 3);
-        $this->assertInstanceOf(RatingElement::class, $element);
+        self::assertInstanceOf(RatingElement::class, $element);
 
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('●', $output);
+        self::assertStringContainsString('●', $output);
     }
 
     public function testStaticCircle(): void
@@ -97,8 +99,8 @@ class RatingElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('●', $output);
-        $this->assertStringContainsString('○', $output);
+        self::assertStringContainsString('●', $output);
+        self::assertStringContainsString('○', $output);
     }
 
     public function testStaticBar(): void
@@ -107,8 +109,8 @@ class RatingElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('#', $output);
-        $this->assertStringContainsString('-', $output);
+        self::assertStringContainsString('#', $output);
+        self::assertStringContainsString('-', $output);
     }
 
     public function testColorfulRating(): void
@@ -117,13 +119,13 @@ class RatingElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('●', $output);
+        self::assertStringContainsString('●', $output);
     }
 
     public function testConstants(): void
     {
-        $this->assertEquals('circle', RatingStyle::CIRCLE->value);
-        $this->assertEquals('bar', RatingStyle::BAR->value);
+        self::assertSame('circle', RatingStyle::CIRCLE->value);
+        self::assertSame('bar', RatingStyle::BAR->value);
     }
 
     public function testRatingBounds(): void
@@ -132,8 +134,8 @@ class RatingElementTest extends TestCase
         $element = RatingElement::create($this->style, 5, 0);
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('○', $output);
-        $this->assertStringNotContainsString('●', $output);
+        self::assertStringContainsString('○', $output);
+        self::assertStringNotContainsString('●', $output);
 
         // Reset output
         $this->output = new BufferedOutput();
@@ -143,7 +145,7 @@ class RatingElementTest extends TestCase
         $element = RatingElement::create($this->style, 5, 5);
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('●', $output);
-        $this->assertStringNotContainsString('○', $output);
+        self::assertStringContainsString('●', $output);
+        self::assertStringNotContainsString('○', $output);
     }
 }
