@@ -19,7 +19,7 @@ A PHP package for creating consistent and beautiful console output with various 
 
 ### Requirements
 
-- PHP 8.1 to 8.4
+- PHP 8.3 to 8.4
 - `symfony/console` 5, 6 or 7
 
 ### Composer
