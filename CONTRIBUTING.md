@@ -4,7 +4,7 @@ Thank you for considering contributing to this project! Every contribution is we
 
 ## Requirements
 
-- PHP 8.3 to 8.4
+- PHP 8.3 to 8.6
 - Composer >= 2.0
 
 ## Preparation
