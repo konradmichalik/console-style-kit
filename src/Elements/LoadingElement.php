@@ -34,7 +34,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 class LoadingElement extends AbstractStyleElement
 {
-    private const ANIMATION_DELAY = 0.2;
+    private const float ANIMATION_DELAY = 0.2;
 
     private string $text = 'Loading';
     private bool $showDots = true;
