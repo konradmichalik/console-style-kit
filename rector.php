@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of the Composer plugin "console-style-kit".
  *
- * Copyright (C) 2025 Konrad Michalik <hej@konradmichalik.dev>
+ * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,7 +28,7 @@ use Rector\PHPUnit\PHPUnit60\Rector\ClassMethod\AddDoesNotPerformAssertionToNonA
 use Rector\ValueObject\PhpVersion;
 
 return static function (RectorConfig $rectorConfig): void {
-    Config::create($rectorConfig, PhpVersion::PHP_81)
+    Config::create($rectorConfig, PhpVersion::PHP_83)
         ->in(
             __DIR__.'/src',
             __DIR__.'/tests',

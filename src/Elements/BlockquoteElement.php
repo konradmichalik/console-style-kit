@@ -3,7 +3,7 @@
 /*
  * This file is part of the Composer plugin "console-style-kit".
  *
- * Copyright (C) 2025 Konrad Michalik <hej@konradmichalik.dev>
+ * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,6 +22,7 @@
 namespace ConsoleStyleKit\Elements;
 
 use ConsoleStyleKit\Enums\BlockquoteType;
+use Override;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
@@ -138,6 +139,7 @@ class BlockquoteElement extends AbstractStyleElement
         return $result;
     }
 
+    #[Override]
     public function render(): void
     {
         if ($this->verboseOnly && !$this->style->isVerbose()) {
