@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of the Composer plugin "console-style-kit".
  *
- * Copyright (C) 2025 Konrad Michalik <hej@konradmichalik.dev>
+ * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,6 +24,7 @@ declare(strict_types=1);
 namespace ConsoleStyleKit\Elements;
 
 use ConsoleStyleKit\Enums\LoadingCharacterSet;
+use Override;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
@@ -231,6 +232,7 @@ class LoadingElement extends AbstractStyleElement
         return $output;
     }
 
+    #[Override]
     public function render(?int $duration = null): void
     {
         if (null !== $duration) {
