@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,12 +23,8 @@
 
 namespace ConsoleStyleKit\Tests\Unit;
 
-use ConsoleStyleKit\Elements\BadgeElement;
-use ConsoleStyleKit\Elements\BlockquoteElement;
-use ConsoleStyleKit\Elements\LoadingElement;
-use ConsoleStyleKit\Elements\RatingElement;
-use ConsoleStyleKit\Enums\BadgeColor;
-use ConsoleStyleKit\Enums\BlockquoteType;
+use ConsoleStyleKit\Elements\{BadgeElement, BlockquoteElement, LoadingElement, RatingElement};
+use ConsoleStyleKit\Enums\{BadgeColor, BlockquoteType};
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
@@ -54,11 +52,11 @@ class ToStringTest extends TestCase
         $element = BlockquoteElement::create($this->style, 'Test message', BlockquoteType::WARNING);
         $string = (string) $element;
 
-        $this->assertStringContainsString('WARNING', $string);
-        $this->assertStringContainsString('Test message', $string);
-        $this->assertStringContainsString('│', $string);
-        $this->assertStringContainsString('╷', $string); // top border
-        $this->assertStringContainsString('╵', $string); // bottom border
+        self::assertStringContainsString('WARNING', $string);
+        self::assertStringContainsString('Test message', $string);
+        self::assertStringContainsString('│', $string);
+        self::assertStringContainsString('╷', $string); // top border
+        self::assertStringContainsString('╵', $string); // bottom border
     }
 
     public function testBadgeElementToString(): void
@@ -66,7 +64,7 @@ class ToStringTest extends TestCase
         $element = BadgeElement::create($this->style, 'SUCCESS', BadgeColor::GREEN);
         $string = (string) $element;
 
-        $this->assertStringContainsString('SUCCESS', $string);
+        self::assertStringContainsString('SUCCESS', $string);
     }
 
     public function testRatingElementToString(): void
@@ -74,8 +72,8 @@ class ToStringTest extends TestCase
         $element = RatingElement::circle($this->style, 5, 3);
         $string = (string) $element;
 
-        $this->assertStringContainsString('●', $string); // Filled circles
-        $this->assertStringContainsString('○', $string); // Empty circles
+        self::assertStringContainsString('●', $string); // Filled circles
+        self::assertStringContainsString('○', $string); // Empty circles
     }
 
     public function testLoadingElementToString(): void
@@ -83,9 +81,9 @@ class ToStringTest extends TestCase
         $element = LoadingElement::create($this->style, 'Loading Test');
         $string = (string) $element;
 
-        $this->assertStringContainsString('Loading Test', $string);
-        $this->assertStringContainsString('·', $string); // First STARS character
-        $this->assertStringContainsString('…', $string); // Dots
+        self::assertStringContainsString('Loading Test', $string);
+        self::assertStringContainsString('·', $string); // First STARS character
+        self::assertStringContainsString('…', $string); // Dots
     }
 
     public function testLoadingElementToStringWithoutDots(): void
@@ -93,8 +91,8 @@ class ToStringTest extends TestCase
         $element = LoadingElement::create($this->style, 'No Dots')->hideDots();
         $string = (string) $element;
 
-        $this->assertStringContainsString('No Dots', $string);
-        $this->assertStringNotContainsString('…', $string);
+        self::assertStringContainsString('No Dots', $string);
+        self::assertStringNotContainsString('…', $string);
     }
 
     public function testLoadingElementToStringWithColor(): void
@@ -102,8 +100,8 @@ class ToStringTest extends TestCase
         $element = LoadingElement::create($this->style, 'Colored')->setColor('red');
         $string = (string) $element;
 
-        $this->assertStringContainsString('<fg=red>', $string);
-        $this->assertStringContainsString('Colored', $string);
+        self::assertStringContainsString('<fg=red>', $string);
+        self::assertStringContainsString('Colored', $string);
     }
 
     public function testMagicToString(): void
@@ -114,8 +112,8 @@ class ToStringTest extends TestCase
         $magicString = (string) $element;
         $directString = $element->__toString();
 
-        $this->assertSame($directString, $magicString);
-        $this->assertStringContainsString('MAGIC', $magicString);
+        self::assertSame($directString, $magicString);
+        self::assertStringContainsString('MAGIC', $magicString);
     }
 
     public function testStringInterpolation(): void
@@ -123,8 +121,8 @@ class ToStringTest extends TestCase
         $badge = BadgeElement::create($this->style, 'TEST', BadgeColor::RED);
         $interpolated = "Badge: {$badge}";
 
-        $this->assertStringContainsString('Badge:', $interpolated);
-        $this->assertStringContainsString('TEST', $interpolated);
+        self::assertStringContainsString('Badge:', $interpolated);
+        self::assertStringContainsString('TEST', $interpolated);
     }
 
     public function testStringConcatenation(): void
@@ -134,7 +132,7 @@ class ToStringTest extends TestCase
 
         $combined = $badge1.' '.$badge2;
 
-        $this->assertStringContainsString('FIRST', $combined);
-        $this->assertStringContainsString('SECOND', $combined);
+        self::assertStringContainsString('FIRST', $combined);
+        self::assertStringContainsString('SECOND', $combined);
     }
 }

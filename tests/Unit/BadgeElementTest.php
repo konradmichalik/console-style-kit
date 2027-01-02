@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,7 +53,7 @@ class BadgeElementTest extends TestCase
         $element->setText('TEST')->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('TEST', $output);
+        self::assertStringContainsString('TEST', $output);
     }
 
     public function testBadgeWithColor(): void
@@ -60,7 +62,7 @@ class BadgeElementTest extends TestCase
         $element->setText('SUCCESS')->setColor(BadgeColor::GREEN)->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('SUCCESS', $output);
+        self::assertStringContainsString('SUCCESS', $output);
     }
 
     public function testFluentInterface(): void
@@ -68,20 +70,20 @@ class BadgeElementTest extends TestCase
         $element = new BadgeElement($this->style);
 
         $result = $element->setText('Test');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setColor(BadgeColor::BLUE);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
     }
 
     public function testStaticCreate(): void
     {
         $element = BadgeElement::create($this->style, 'STATIC');
-        $this->assertInstanceOf(BadgeElement::class, $element);
+        self::assertInstanceOf(BadgeElement::class, $element);
 
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('STATIC', $output);
+        self::assertStringContainsString('STATIC', $output);
     }
 
     public function testSemanticMethods(): void
@@ -101,17 +103,17 @@ class BadgeElementTest extends TestCase
             $element->render();
 
             $output = $this->output->fetch();
-            $this->assertStringContainsString($text, $output);
+            self::assertStringContainsString($text, $output);
         }
     }
 
     public function testConstants(): void
     {
-        $this->assertEquals('green', BadgeColor::GREEN->value);
-        $this->assertEquals('blue', BadgeColor::BLUE->value);
-        $this->assertEquals('yellow', BadgeColor::YELLOW->value);
-        $this->assertEquals('red', BadgeColor::RED->value);
-        $this->assertEquals('magenta', BadgeColor::MAGENTA->value);
-        $this->assertEquals('gray', BadgeColor::GRAY->value);
+        self::assertSame('green', BadgeColor::GREEN->value);
+        self::assertSame('blue', BadgeColor::BLUE->value);
+        self::assertSame('yellow', BadgeColor::YELLOW->value);
+        self::assertSame('red', BadgeColor::RED->value);
+        self::assertSame('magenta', BadgeColor::MAGENTA->value);
+        self::assertSame('gray', BadgeColor::GRAY->value);
     }
 }

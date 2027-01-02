@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,7 +24,11 @@
 namespace ConsoleStyleKit\Elements;
 
 use ConsoleStyleKit\Enums\TimelineOrientation;
+use Override;
 use Symfony\Component\Console\Style\SymfonyStyle;
+
+use function count;
+use function strlen;
 
 /**
  * TimelineElement.
@@ -40,6 +46,23 @@ class TimelineElement extends AbstractStyleElement
     private string $line = '-';
     private TimelineOrientation $orientation = TimelineOrientation::HORIZONTAL;
     private ?string $connectorColor = null;
+
+    public function __toString(): string
+    {
+        if (empty($this->events)) {
+            return '';
+        }
+
+        ob_start();
+        if (TimelineOrientation::VERTICAL === $this->orientation) {
+            $this->renderVerticalToString();
+        } else {
+            $this->renderHorizontalToString();
+        }
+        $output = ob_get_clean();
+
+        return $output ?: '';
+    }
 
     /**
      * @param array<int, array{date: string, event: string}> $events
@@ -86,6 +109,7 @@ class TimelineElement extends AbstractStyleElement
         return $this;
     }
 
+    #[Override]
     public function render(): void
     {
         if ($this->verboseOnly && !$this->style->isVerbose()) {
@@ -101,6 +125,52 @@ class TimelineElement extends AbstractStyleElement
         } else {
             $this->renderHorizontal();
         }
+    }
+
+    /**
+     * @param array<int, array{date: string, event: string}> $events
+     */
+    public static function create(SymfonyStyle $style, array $events = [], bool $verboseOnly = false): self
+    {
+        return (new self($style, $verboseOnly))->setEvents($events);
+    }
+
+    /**
+     * @param array<int, array{date: string, event: string}> $events
+     */
+    public static function withDots(SymfonyStyle $style, array $events = []): self
+    {
+        return self::create($style, $events)
+            ->setConnector('•')
+            ->setLine('.');
+    }
+
+    /**
+     * @param array<int, array{date: string, event: string}> $events
+     */
+    public static function withStars(SymfonyStyle $style, array $events = []): self
+    {
+        return self::create($style, $events)
+            ->setConnector('★')
+            ->setLine('─');
+    }
+
+    /**
+     * @param array<int, array{date: string, event: string}> $events
+     */
+    public static function vertical(SymfonyStyle $style, array $events = [], bool $verboseOnly = false): self
+    {
+        return self::create($style, $events, $verboseOnly)
+            ->setOrientation(TimelineOrientation::VERTICAL);
+    }
+
+    /**
+     * @param array<int, array{date: string, event: string}> $events
+     */
+    public static function horizontal(SymfonyStyle $style, array $events = [], bool $verboseOnly = false): self
+    {
+        return self::create($style, $events, $verboseOnly)
+            ->setOrientation(TimelineOrientation::HORIZONTAL);
     }
 
     private function renderHorizontal(): void
@@ -210,69 +280,6 @@ class TimelineElement extends AbstractStyleElement
                 $this->style->writeln($connectorLine);
             }
         }
-    }
-
-    /**
-     * @param array<int, array{date: string, event: string}> $events
-     */
-    public static function create(SymfonyStyle $style, array $events = [], bool $verboseOnly = false): self
-    {
-        return (new self($style, $verboseOnly))->setEvents($events);
-    }
-
-    /**
-     * @param array<int, array{date: string, event: string}> $events
-     */
-    public static function withDots(SymfonyStyle $style, array $events = []): self
-    {
-        return self::create($style, $events)
-            ->setConnector('•')
-            ->setLine('.');
-    }
-
-    /**
-     * @param array<int, array{date: string, event: string}> $events
-     */
-    public static function withStars(SymfonyStyle $style, array $events = []): self
-    {
-        return self::create($style, $events)
-            ->setConnector('★')
-            ->setLine('─');
-    }
-
-    /**
-     * @param array<int, array{date: string, event: string}> $events
-     */
-    public static function vertical(SymfonyStyle $style, array $events = [], bool $verboseOnly = false): self
-    {
-        return self::create($style, $events, $verboseOnly)
-            ->setOrientation(TimelineOrientation::VERTICAL);
-    }
-
-    /**
-     * @param array<int, array{date: string, event: string}> $events
-     */
-    public static function horizontal(SymfonyStyle $style, array $events = [], bool $verboseOnly = false): self
-    {
-        return self::create($style, $events, $verboseOnly)
-            ->setOrientation(TimelineOrientation::HORIZONTAL);
-    }
-
-    public function __toString(): string
-    {
-        if (empty($this->events)) {
-            return '';
-        }
-
-        ob_start();
-        if (TimelineOrientation::VERTICAL === $this->orientation) {
-            $this->renderVerticalToString();
-        } else {
-            $this->renderHorizontalToString();
-        }
-        $output = ob_get_clean();
-
-        return $output ?: '';
     }
 
     private function renderHorizontalToString(): void

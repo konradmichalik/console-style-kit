@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,7 +53,7 @@ class LoadingElementTest extends TestCase
         $element->setText('Testing')->render(1); // 1 second duration
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Testing', $output);
+        self::assertStringContainsString('Testing', $output);
     }
 
     public function testFluentInterface(): void
@@ -59,35 +61,35 @@ class LoadingElementTest extends TestCase
         $element = new LoadingElement($this->style);
 
         $result = $element->setText('Test');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->hideDots();
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->showDots();
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setColor('green');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setCharacterSet(LoadingCharacterSet::DOTS);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->start();
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->stop();
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
     }
 
     public function testStaticCreate(): void
     {
         $element = LoadingElement::create($this->style, 'Static Test');
-        $this->assertInstanceOf(LoadingElement::class, $element);
+        self::assertInstanceOf(LoadingElement::class, $element);
 
         $element->render(1); // 1 second duration
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Static Test', $output);
+        self::assertStringContainsString('Static Test', $output);
     }
 
     public function testDefaultValues(): void
@@ -96,23 +98,23 @@ class LoadingElementTest extends TestCase
         $element->render(1); // 1 second duration
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Loading', $output);
+        self::assertStringContainsString('Loading', $output);
     }
 
     public function testStartStopFunctionality(): void
     {
         $element = LoadingElement::create($this->style, 'Test');
 
-        $this->assertFalse($element->isRunning());
+        self::assertFalse($element->isRunning());
 
         $element->start();
-        $this->assertTrue($element->isRunning());
+        self::assertTrue($element->isRunning());
 
         $element->stop();
-        $this->assertFalse($element->isRunning());
+        self::assertFalse($element->isRunning());
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Test', $output);
+        self::assertStringContainsString('Test', $output);
     }
 
     public function testManualMode(): void
@@ -121,13 +123,13 @@ class LoadingElementTest extends TestCase
 
         // Manual mode - no duration
         $element->render(); // Returns void
-        $this->assertTrue($element->isRunning());
+        self::assertTrue($element->isRunning());
 
         $element->stop();
-        $this->assertFalse($element->isRunning());
+        self::assertFalse($element->isRunning());
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Test', $output);
+        self::assertStringContainsString('Test', $output);
     }
 
     public function testDotsToggle(): void
@@ -138,7 +140,7 @@ class LoadingElementTest extends TestCase
             ->start();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('…', $output);
+        self::assertStringContainsString('…', $output);
 
         $element->stop();
 
@@ -152,7 +154,7 @@ class LoadingElementTest extends TestCase
             ->start();
 
         $output = $this->output->fetch();
-        $this->assertStringNotContainsString('…', $output);
+        self::assertStringNotContainsString('…', $output);
 
         $element->stop();
     }
@@ -163,11 +165,11 @@ class LoadingElementTest extends TestCase
             ->setColor('green');
 
         // Test that color is set (we can't test actual color output with BufferedOutput)
-        $this->assertInstanceOf(LoadingElement::class, $element);
+        self::assertInstanceOf(LoadingElement::class, $element);
 
         $element->start();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Colored Test', $output);
+        self::assertStringContainsString('Colored Test', $output);
 
         $element->stop();
     }
@@ -178,7 +180,7 @@ class LoadingElementTest extends TestCase
 
         // Test setting character set
         $element->setCharacterSet(LoadingCharacterSet::DOTS);
-        $this->assertInstanceOf(LoadingElement::class, $element);
+        self::assertInstanceOf(LoadingElement::class, $element);
     }
 
     public function testStaticFactoryMethods(): void
@@ -193,11 +195,11 @@ class LoadingElementTest extends TestCase
 
         foreach ($methods as $method => $constant) {
             $element = LoadingElement::{$method}($this->style, 'Test');
-            $this->assertInstanceOf(LoadingElement::class, $element);
+            self::assertInstanceOf(LoadingElement::class, $element);
 
             $element->start();
             $output = $this->output->fetch();
-            $this->assertStringContainsString('Test', $output);
+            self::assertStringContainsString('Test', $output);
             $element->stop();
 
             // Reset output for next test
@@ -208,21 +210,21 @@ class LoadingElementTest extends TestCase
 
     public function testEnumValues(): void
     {
-        $this->assertEquals('stars', LoadingCharacterSet::STARS->value);
-        $this->assertEquals('braille', LoadingCharacterSet::BRAILLE->value);
-        $this->assertEquals('dots', LoadingCharacterSet::DOTS->value);
-        $this->assertEquals('arrows', LoadingCharacterSet::ARROWS->value);
-        $this->assertEquals('bars', LoadingCharacterSet::BARS->value);
+        self::assertSame('stars', LoadingCharacterSet::STARS->value);
+        self::assertSame('braille', LoadingCharacterSet::BRAILLE->value);
+        self::assertSame('dots', LoadingCharacterSet::DOTS->value);
+        self::assertSame('arrows', LoadingCharacterSet::ARROWS->value);
+        self::assertSame('bars', LoadingCharacterSet::BARS->value);
     }
 
     public function testEnumGetChars(): void
     {
         $starsChars = LoadingCharacterSet::STARS->getChars();
-        $this->assertIsArray($starsChars);
-        $this->assertNotEmpty($starsChars);
+        self::assertIsArray($starsChars);
+        self::assertNotEmpty($starsChars);
 
         $brailleChars = LoadingCharacterSet::BRAILLE->getChars();
-        $this->assertIsArray($brailleChars);
-        $this->assertNotEmpty($brailleChars);
+        self::assertIsArray($brailleChars);
+        self::assertNotEmpty($brailleChars);
     }
 }

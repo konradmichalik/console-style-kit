@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,7 +52,7 @@ class TimelineElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertEmpty(trim($output));
+        self::assertEmpty(trim($output));
     }
 
     public function testSingleEvent(): void
@@ -59,9 +61,9 @@ class TimelineElementTest extends TestCase
         $element->setEvents([['date' => '2024-01-01', 'event' => 'Start']])->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('2024-01-01', $output);
-        $this->assertStringContainsString('Start', $output);
-        $this->assertStringContainsString('●', $output);
+        self::assertStringContainsString('2024-01-01', $output);
+        self::assertStringContainsString('Start', $output);
+        self::assertStringContainsString('●', $output);
     }
 
     public function testMultipleEvents(): void
@@ -76,10 +78,10 @@ class TimelineElementTest extends TestCase
         $element->setEvents($events)->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('2024-01-01', $output);
-        $this->assertStringContainsString('Start', $output);
-        $this->assertStringContainsString('Middle', $output);
-        $this->assertStringContainsString('End', $output);
+        self::assertStringContainsString('2024-01-01', $output);
+        self::assertStringContainsString('Start', $output);
+        self::assertStringContainsString('Middle', $output);
+        self::assertStringContainsString('End', $output);
     }
 
     public function testAddEvent(): void
@@ -87,11 +89,11 @@ class TimelineElementTest extends TestCase
         $element = new TimelineElement($this->style);
         $result = $element->addEvent('2024-01-01', 'Test Event');
 
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Test Event', $output);
+        self::assertStringContainsString('Test Event', $output);
     }
 
     public function testCustomConnector(): void
@@ -102,7 +104,7 @@ class TimelineElementTest extends TestCase
                 ->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('★', $output);
+        self::assertStringContainsString('★', $output);
     }
 
     public function testCustomLine(): void
@@ -114,7 +116,7 @@ class TimelineElementTest extends TestCase
                 ->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('=', $output);
+        self::assertStringContainsString('=', $output);
     }
 
     public function testFluentInterface(): void
@@ -122,13 +124,13 @@ class TimelineElementTest extends TestCase
         $element = new TimelineElement($this->style);
 
         $result = $element->setEvents([]);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setConnector('*');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setLine('~');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
     }
 
     public function testStaticCreate(): void
@@ -136,11 +138,11 @@ class TimelineElementTest extends TestCase
         $events = [['date' => '2024-01-01', 'event' => 'Test']];
         $element = TimelineElement::create($this->style, $events);
 
-        $this->assertInstanceOf(TimelineElement::class, $element);
+        self::assertInstanceOf(TimelineElement::class, $element);
 
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Test', $output);
+        self::assertStringContainsString('Test', $output);
     }
 
     public function testStaticWithDots(): void
@@ -150,7 +152,7 @@ class TimelineElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('•', $output);
+        self::assertStringContainsString('•', $output);
     }
 
     public function testStaticWithStars(): void
@@ -160,6 +162,6 @@ class TimelineElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('★', $output);
+        self::assertStringContainsString('★', $output);
     }
 }

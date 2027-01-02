@@ -11,15 +11,15 @@
 		}
 	],
 	"require": {
-		"php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
+		"php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
 		"symfony/console": "^5.0 || ^6.0 || ^7.0"
 	},
 	"require-dev": {
-		"armin/editorconfig-cli": "^1.0 || ^2.0",
-		"eliashaeussler/php-cs-fixer-config": "2.3.0",
-		"eliashaeussler/rector-config": "^3.0",
+		"armin/editorconfig-cli": "^1.8.2 || ^2.2.2",
+		"eliashaeussler/rector-config": "^3.2",
 		"ergebnis/composer-normalize": "^2.44",
-		"konradmichalik/php-doc-block-header-fixer": "^0.2",
+		"konradmichalik/php-cs-fixer-preset": "^0.4",
+		"konradmichalik/php-doc-block-header-fixer": "^0.5",
 		"phpstan/phpstan": "^2.0",
 		"phpstan/phpstan-phpunit": "^2.0",
 		"phpstan/phpstan-symfony": "^2.0",

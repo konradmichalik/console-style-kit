@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,7 +24,10 @@
 namespace ConsoleStyleKit\Elements;
 
 use ConsoleStyleKit\Enums\BlockquoteType;
+use Override;
 use Symfony\Component\Console\Style\SymfonyStyle;
+
+use function strlen;
 
 /**
  * BlockquoteElement.
@@ -34,20 +39,6 @@ class BlockquoteElement extends AbstractStyleElement
 {
     private string $text;
     private ?BlockquoteType $type = null;
-
-    public function setText(string $text): self
-    {
-        $this->text = $text;
-
-        return $this;
-    }
-
-    public function setType(BlockquoteType|string|null $type): self
-    {
-        $this->type = $type instanceof BlockquoteType ? $type : ($type ? BlockquoteType::from($type) : null);
-
-        return $this;
-    }
 
     public function __toString(): string
     {
@@ -66,6 +57,37 @@ class BlockquoteElement extends AbstractStyleElement
         $result .= "<fg={$color}>╵</>";
 
         return $result;
+    }
+
+    public function setText(string $text): self
+    {
+        $this->text = $text;
+
+        return $this;
+    }
+
+    public function setType(BlockquoteType|string|null $type): self
+    {
+        $this->type = $type instanceof BlockquoteType ? $type : ($type ? BlockquoteType::from($type) : null);
+
+        return $this;
+    }
+
+    #[Override]
+    public function render(): void
+    {
+        if ($this->verboseOnly && !$this->style->isVerbose()) {
+            return;
+        }
+        $this->style->newLine();
+        $this->style->writeln($this->__toString());
+    }
+
+    public static function create(SymfonyStyle $style, string $text, BlockquoteType|string|null $type = null, bool $verboseOnly = false): self
+    {
+        return (new self($style, $verboseOnly))
+            ->setText($text)
+            ->setType($type);
     }
 
     /**
@@ -136,21 +158,5 @@ class BlockquoteElement extends AbstractStyleElement
         $result .= "<fg={$color}>╵</>";
 
         return $result;
-    }
-
-    public function render(): void
-    {
-        if ($this->verboseOnly && !$this->style->isVerbose()) {
-            return;
-        }
-        $this->style->newLine();
-        $this->style->writeln($this->__toString());
-    }
-
-    public static function create(SymfonyStyle $style, string $text, BlockquoteType|string|null $type = null, bool $verboseOnly = false): self
-    {
-        return (new self($style, $verboseOnly))
-            ->setText($text)
-            ->setType($type);
     }
 }

@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -48,10 +50,10 @@ class ConsoleStyleKitTest extends TestCase
         $this->style->blockquote('Test message');
         $output = $this->output->fetch();
 
-        $this->assertStringContainsString('Test message', $output);
-        $this->assertStringContainsString('│', $output);
-        $this->assertStringContainsString('╷', $output); // top border
-        $this->assertStringContainsString('╵', $output); // bottom border
+        self::assertStringContainsString('Test message', $output);
+        self::assertStringContainsString('│', $output);
+        self::assertStringContainsString('╷', $output); // top border
+        self::assertStringContainsString('╵', $output); // bottom border
     }
 
     public function testLegacyRating(): void
@@ -59,7 +61,7 @@ class ConsoleStyleKitTest extends TestCase
         $this->style->rating(5, 3);
         $output = $this->output->fetch();
 
-        $this->assertStringContainsString('●', $output);
+        self::assertStringContainsString('●', $output);
     }
 
     public function testLegacyBadge(): void
@@ -67,7 +69,7 @@ class ConsoleStyleKitTest extends TestCase
         $this->style->badge('TEST', 'blue');
         $output = $this->output->fetch();
 
-        $this->assertStringContainsString('TEST', $output);
+        self::assertStringContainsString('TEST', $output);
     }
 
     public function testLegacySeparator(): void
@@ -75,7 +77,7 @@ class ConsoleStyleKitTest extends TestCase
         $this->style->separator();
         $output = $this->output->fetch();
 
-        $this->assertStringContainsString('-', $output);
+        self::assertStringContainsString('-', $output);
     }
 
     public function testLegacyKeyValue(): void
@@ -83,8 +85,8 @@ class ConsoleStyleKitTest extends TestCase
         $this->style->keyValue('Key', 'Value');
         $output = $this->output->fetch();
 
-        $this->assertStringContainsString('Key', $output);
-        $this->assertStringContainsString('Value', $output);
+        self::assertStringContainsString('Key', $output);
+        self::assertStringContainsString('Value', $output);
     }
 
     public function testLegacyTimeline(): void
@@ -93,8 +95,8 @@ class ConsoleStyleKitTest extends TestCase
         $this->style->timeline($events);
         $output = $this->output->fetch();
 
-        $this->assertStringContainsString('2024-01-01', $output);
-        $this->assertStringContainsString('Test', $output);
+        self::assertStringContainsString('2024-01-01', $output);
+        self::assertStringContainsString('Test', $output);
     }
 
     public function testBackwardCompatibility(): void
@@ -106,9 +108,9 @@ class ConsoleStyleKitTest extends TestCase
 
         $output = $this->output->fetch();
 
-        $this->assertStringContainsString('Legacy test', $output);
-        $this->assertStringContainsString('WARNING', $output);
-        $this->assertStringContainsString('#', $output);
-        $this->assertStringContainsString('OLD', $output);
+        self::assertStringContainsString('Legacy test', $output);
+        self::assertStringContainsString('WARNING', $output);
+        self::assertStringContainsString('#', $output);
+        self::assertStringContainsString('OLD', $output);
     }
 }

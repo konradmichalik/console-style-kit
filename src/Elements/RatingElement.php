@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -37,6 +39,14 @@ class RatingElement extends AbstractStyleElement
     private RatingStyle $displayStyle = RatingStyle::CIRCLE;
     private bool $colorful = false;
 
+    public function __toString(): string
+    {
+        return match ($this->displayStyle) {
+            RatingStyle::CIRCLE => $this->generateCircle(),
+            RatingStyle::BAR => $this->generateBar(),
+        };
+    }
+
     public function setRating(int $max, int $current): self
     {
         $this->max = $max;
@@ -59,12 +69,23 @@ class RatingElement extends AbstractStyleElement
         return $this;
     }
 
-    public function __toString(): string
+    public static function create(SymfonyStyle $style, int $max, int $current, bool $verboseOnly = false): self
     {
-        return match ($this->displayStyle) {
-            RatingStyle::CIRCLE => $this->generateCircle(),
-            RatingStyle::BAR => $this->generateBar(),
-        };
+        return (new self($style, $verboseOnly))->setRating($max, $current);
+    }
+
+    public static function circle(SymfonyStyle $style, int $max, int $current, bool $colorful = false, bool $verboseOnly = false): self
+    {
+        return self::create($style, $max, $current, $verboseOnly)
+            ->setStyle(RatingStyle::CIRCLE)
+            ->setColorful($colorful);
+    }
+
+    public static function bar(SymfonyStyle $style, int $max, int $current, bool $colorful = false, bool $verboseOnly = false): self
+    {
+        return self::create($style, $max, $current, $verboseOnly)
+            ->setStyle(RatingStyle::BAR)
+            ->setColorful($colorful);
     }
 
     private function generateCircle(): string
@@ -114,24 +135,5 @@ class RatingElement extends AbstractStyleElement
         }
 
         return 'red';
-    }
-
-    public static function create(SymfonyStyle $style, int $max, int $current, bool $verboseOnly = false): self
-    {
-        return (new self($style, $verboseOnly))->setRating($max, $current);
-    }
-
-    public static function circle(SymfonyStyle $style, int $max, int $current, bool $colorful = false, bool $verboseOnly = false): self
-    {
-        return self::create($style, $max, $current, $verboseOnly)
-            ->setStyle(RatingStyle::CIRCLE)
-            ->setColorful($colorful);
-    }
-
-    public static function bar(SymfonyStyle $style, int $max, int $current, bool $colorful = false, bool $verboseOnly = false): self
-    {
-        return self::create($style, $max, $current, $verboseOnly)
-            ->setStyle(RatingStyle::BAR)
-            ->setColorful($colorful);
     }
 }
