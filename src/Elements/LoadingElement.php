@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,6 +27,8 @@ use ConsoleStyleKit\Enums\LoadingCharacterSet;
 use Override;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+use function count;
+
 /**
  * LoadingElement.
  *
@@ -46,6 +48,23 @@ class LoadingElement extends AbstractStyleElement
     private float $lastUpdate = 0;
     private bool $autoUpdate = false;
     private mixed $tickFunction = null;
+
+    public function __toString(): string
+    {
+        // For LoadingElement, return a single frame representation
+        // since full animation doesn't make sense in string form
+        $chars = $this->charSet->getChars();
+        $char = $chars[0]; // Use first character
+        $dots = $this->showDots ? '…' : '';
+        $output = "{$char} {$this->text} {$dots}";
+
+        if ($this->color) {
+            // For string output, we include the color tags but they won't be rendered
+            $output = "<fg={$this->color}>{$output}</fg={$this->color}>";
+        }
+
+        return $output;
+    }
 
     public static function create(SymfonyStyle $style, string $text = 'Loading', bool $verboseOnly = false): self
     {
@@ -154,6 +173,36 @@ class LoadingElement extends AbstractStyleElement
         return $this;
     }
 
+    public function stop(): self
+    {
+        if ($this->isRunning) {
+            $this->isRunning = false;
+            $this->stopBackgroundAnimation();
+            // Clear the loading line and move to next line
+            $this->style->write("\r".str_repeat(' ', 50)."\r");
+            $this->style->newLine();
+        }
+
+        return $this;
+    }
+
+    public function isRunning(): bool
+    {
+        return $this->isRunning;
+    }
+
+    #[Override]
+    public function render(?int $duration = null): void
+    {
+        if (null !== $duration) {
+            // Fixed duration mode
+            $this->runAnimation($duration);
+        } else {
+            // Manual mode - just start, user calls update() and stop()
+            $this->start();
+        }
+    }
+
     private function startBackgroundAnimation(): void
     {
         // Register shutdown function to clean up
@@ -179,7 +228,7 @@ class LoadingElement extends AbstractStyleElement
         // Let the internal update() method handle all timing logic
         $loadingInstance = $this;
 
-        $this->tickFunction = function () use ($loadingInstance) {
+        $this->tickFunction = static function () use ($loadingInstance) {
             if ($loadingInstance->isRunning()) {
                 $loadingInstance->update();
             }
@@ -194,53 +243,6 @@ class LoadingElement extends AbstractStyleElement
         if (null !== $this->tickFunction) {
             unregister_tick_function($this->tickFunction);
             $this->tickFunction = null;
-        }
-    }
-
-    public function stop(): self
-    {
-        if ($this->isRunning) {
-            $this->isRunning = false;
-            $this->stopBackgroundAnimation();
-            // Clear the loading line and move to next line
-            $this->style->write("\r".str_repeat(' ', 50)."\r");
-            $this->style->newLine();
-        }
-
-        return $this;
-    }
-
-    public function isRunning(): bool
-    {
-        return $this->isRunning;
-    }
-
-    public function __toString(): string
-    {
-        // For LoadingElement, return a single frame representation
-        // since full animation doesn't make sense in string form
-        $chars = $this->charSet->getChars();
-        $char = $chars[0]; // Use first character
-        $dots = $this->showDots ? '…' : '';
-        $output = "{$char} {$this->text} {$dots}";
-
-        if ($this->color) {
-            // For string output, we include the color tags but they won't be rendered
-            $output = "<fg={$this->color}>{$output}</fg={$this->color}>";
-        }
-
-        return $output;
-    }
-
-    #[Override]
-    public function render(?int $duration = null): void
-    {
-        if (null !== $duration) {
-            // Fixed duration mode
-            $this->runAnimation($duration);
-        } else {
-            // Manual mode - just start, user calls update() and stop()
-            $this->start();
         }
     }
 

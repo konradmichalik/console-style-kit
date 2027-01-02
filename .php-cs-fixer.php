@@ -21,9 +21,9 @@ declare(strict_types=1);
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-use EliasHaeussler\PhpCsFixerConfig\Config;
-use EliasHaeussler\PhpCsFixerConfig\Package;
-use EliasHaeussler\PhpCsFixerConfig\Rules;
+use KonradMichalik\PhpCsFixerPreset\Config;
+use KonradMichalik\PhpCsFixerPreset\Package;
+use KonradMichalik\PhpCsFixerPreset\Rules;
 use Symfony\Component\Finder;
 
 $header = Rules\Header::create(
@@ -36,8 +36,9 @@ $header = Rules\Header::create(
 
 return Config::create()
     ->withRule($header)
+    ->withRule(Rules\Set\RuleSet::fromArray(['final_public_method_for_abstract_class' => false]))
     ->withRule(
-        Rules\RuleSet::fromArray(
+        Rules\Set\RuleSet::fromArray(
             KonradMichalik\PhpDocBlockHeaderFixer\Generators\DocBlockHeader::create(
                 [
                     'author' => 'Konrad Michalik <hej@konradmichalik.dev>',

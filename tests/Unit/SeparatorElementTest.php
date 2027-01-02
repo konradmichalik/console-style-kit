@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,6 +28,8 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Style\SymfonyStyle;
+
+use function strlen;
 
 /**
  * SeparatorElementTest.
@@ -50,7 +54,7 @@ class SeparatorElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('-', $output);
+        self::assertStringContainsString('-', $output);
     }
 
     public function testCustomCharacter(): void
@@ -59,7 +63,7 @@ class SeparatorElementTest extends TestCase
         $element->setCharacter('=')->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('=', $output);
+        self::assertStringContainsString('=', $output);
     }
 
     public function testCustomWidth(): void
@@ -69,7 +73,7 @@ class SeparatorElementTest extends TestCase
 
         $output = $this->output->fetch();
         $lines = explode("\n", trim($output));
-        $this->assertSame(10, strlen(trim($lines[0])));
+        self::assertSame(10, strlen(trim($lines[0])));
     }
 
     public function testFluentInterface(): void
@@ -77,10 +81,10 @@ class SeparatorElementTest extends TestCase
         $element = new SeparatorElement($this->style);
 
         $result = $element->setCharacter('*');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setWidth(5);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
     }
 
     public function testStaticMethods(): void
@@ -99,17 +103,17 @@ class SeparatorElementTest extends TestCase
             $element->render();
 
             $output = $this->output->fetch();
-            $this->assertStringContainsString($expectedChar, $output);
+            self::assertStringContainsString($expectedChar, $output);
         }
     }
 
     public function testStaticCreate(): void
     {
         $element = SeparatorElement::create($this->style);
-        $this->assertInstanceOf(SeparatorElement::class, $element);
+        self::assertInstanceOf(SeparatorElement::class, $element);
 
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('-', $output);
+        self::assertStringContainsString('-', $output);
     }
 }

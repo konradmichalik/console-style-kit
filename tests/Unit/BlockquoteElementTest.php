@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,10 +53,10 @@ class BlockquoteElementTest extends TestCase
         $element->setText('Test blockquote')->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Test blockquote', $output);
-        $this->assertStringContainsString('│', $output);
-        $this->assertStringContainsString('╷', $output); // top border
-        $this->assertStringContainsString('╵', $output); // bottom border
+        self::assertStringContainsString('Test blockquote', $output);
+        self::assertStringContainsString('│', $output);
+        self::assertStringContainsString('╷', $output); // top border
+        self::assertStringContainsString('╵', $output); // bottom border
     }
 
     public function testBlockquoteWithType(): void
@@ -63,10 +65,10 @@ class BlockquoteElementTest extends TestCase
         $element->setText('Info message')->setType(BlockquoteType::INFO)->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Info message', $output);
-        $this->assertStringContainsString('INFO', $output);
-        $this->assertStringContainsString('╷', $output); // top border
-        $this->assertStringContainsString('╵', $output); // bottom border
+        self::assertStringContainsString('Info message', $output);
+        self::assertStringContainsString('INFO', $output);
+        self::assertStringContainsString('╷', $output); // top border
+        self::assertStringContainsString('╵', $output); // bottom border
     }
 
     public function testFluentInterface(): void
@@ -74,20 +76,20 @@ class BlockquoteElementTest extends TestCase
         $element = new BlockquoteElement($this->style);
         $result = $element->setText('Test');
 
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setType(BlockquoteType::WARNING);
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
     }
 
     public function testStaticCreate(): void
     {
         $element = BlockquoteElement::create($this->style, 'Static test');
-        $this->assertInstanceOf(BlockquoteElement::class, $element);
+        self::assertInstanceOf(BlockquoteElement::class, $element);
 
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Static test', $output);
+        self::assertStringContainsString('Static test', $output);
     }
 
     public function testStaticCreateWithType(): void
@@ -96,17 +98,17 @@ class BlockquoteElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Typed test', $output);
-        $this->assertStringContainsString('CAUTION', $output);
+        self::assertStringContainsString('Typed test', $output);
+        self::assertStringContainsString('CAUTION', $output);
     }
 
     public function testConstants(): void
     {
-        $this->assertEquals('INFO', BlockquoteType::INFO->value);
-        $this->assertEquals('TIP', BlockquoteType::TIP->value);
-        $this->assertEquals('IMPORTANT', BlockquoteType::IMPORTANT->value);
-        $this->assertEquals('WARNING', BlockquoteType::WARNING->value);
-        $this->assertEquals('CAUTION', BlockquoteType::CAUTION->value);
+        self::assertSame('INFO', BlockquoteType::INFO->value);
+        self::assertSame('TIP', BlockquoteType::TIP->value);
+        self::assertSame('IMPORTANT', BlockquoteType::IMPORTANT->value);
+        self::assertSame('WARNING', BlockquoteType::WARNING->value);
+        self::assertSame('CAUTION', BlockquoteType::CAUTION->value);
     }
 
     public function testAllBlockquoteTypes(): void
@@ -127,8 +129,8 @@ class BlockquoteElementTest extends TestCase
             $element->render();
 
             $output = $this->output->fetch();
-            $this->assertStringContainsString("Test {$type->value}", $output);
-            $this->assertStringContainsString($type->value, $output);
+            self::assertStringContainsString("Test {$type->value}", $output);
+            self::assertStringContainsString($type->value, $output);
         }
     }
 }

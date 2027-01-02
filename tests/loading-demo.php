@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -73,8 +75,8 @@ for ($i = 0; $i < 250; ++$i) {
     $array = range(1, 10);
     $sum = array_sum($array);
     $product = array_product(range(1, 3));
-    $filtered = array_filter($array, fn ($x) => $x > 5);
-    $mapped = array_map(fn ($x) => $x * 2, range(1, 5));
+    $filtered = array_filter($array, static fn ($x) => $x > 5);
+    $mapped = array_map(static fn ($x) => $x * 2, range(1, 5));
 
     // KEINE echo statements hier - die würden die Animation stören!
 

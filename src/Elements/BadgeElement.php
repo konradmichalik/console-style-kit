@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -34,6 +36,11 @@ class BadgeElement extends AbstractStyleElement
 {
     private string $text;
     private BadgeColor $color = BadgeColor::GRAY;
+
+    public function __toString(): string
+    {
+        return "<bg={$this->color->value};fg=white> {$this->text} </>";
+    }
 
     public function setText(string $text): self
     {
@@ -74,10 +81,5 @@ class BadgeElement extends AbstractStyleElement
     public static function error(SymfonyStyle $style, string $text): self
     {
         return self::create($style, $text, BadgeColor::RED);
-    }
-
-    public function __toString(): string
-    {
-        return "<bg={$this->color->value};fg=white> {$this->text} </>";
     }
 }

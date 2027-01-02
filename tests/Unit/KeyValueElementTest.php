@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the Composer plugin "console-style-kit".
+ * This file is part of the "console-style-kit" Composer plugin.
  *
- * Copyright (C) 2025-2027 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,9 +52,9 @@ class KeyValueElementTest extends TestCase
         $element->setKeyValue('Name', 'John')->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Name', $output);
-        $this->assertStringContainsString('John', $output);
-        $this->assertStringContainsString(': ', $output);
+        self::assertStringContainsString('Name', $output);
+        self::assertStringContainsString('John', $output);
+        self::assertStringContainsString(': ', $output);
     }
 
     public function testKeyWithColor(): void
@@ -61,8 +63,8 @@ class KeyValueElementTest extends TestCase
         $element->setKeyValue('Status', 'Active')->setKeyColor('green')->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Status', $output);
-        $this->assertStringContainsString('Active', $output);
+        self::assertStringContainsString('Status', $output);
+        self::assertStringContainsString('Active', $output);
     }
 
     public function testCustomSeparator(): void
@@ -71,9 +73,9 @@ class KeyValueElementTest extends TestCase
         $element->setKeyValue('Input', 'Output')->setSeparator(' → ')->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Input', $output);
-        $this->assertStringContainsString('Output', $output);
-        $this->assertStringContainsString('→', $output);
+        self::assertStringContainsString('Input', $output);
+        self::assertStringContainsString('Output', $output);
+        self::assertStringContainsString('→', $output);
     }
 
     public function testFluentInterface(): void
@@ -81,24 +83,24 @@ class KeyValueElementTest extends TestCase
         $element = new KeyValueElement($this->style);
 
         $result = $element->setKeyValue('Key', 'Value');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setKeyColor('blue');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
 
         $result = $element->setSeparator(' = ');
-        $this->assertSame($element, $result);
+        self::assertSame($element, $result);
     }
 
     public function testStaticCreate(): void
     {
         $element = KeyValueElement::create($this->style, 'Version', '1.0.0');
-        $this->assertInstanceOf(KeyValueElement::class, $element);
+        self::assertInstanceOf(KeyValueElement::class, $element);
 
         $element->render();
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Version', $output);
-        $this->assertStringContainsString('1.0.0', $output);
+        self::assertStringContainsString('Version', $output);
+        self::assertStringContainsString('1.0.0', $output);
     }
 
     public function testStaticWithArrow(): void
@@ -107,9 +109,9 @@ class KeyValueElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('From', $output);
-        $this->assertStringContainsString('To', $output);
-        $this->assertStringContainsString('→', $output);
+        self::assertStringContainsString('From', $output);
+        self::assertStringContainsString('To', $output);
+        self::assertStringContainsString('→', $output);
     }
 
     public function testStaticWithEquals(): void
@@ -118,8 +120,8 @@ class KeyValueElementTest extends TestCase
         $element->render();
 
         $output = $this->output->fetch();
-        $this->assertStringContainsString('Variable', $output);
-        $this->assertStringContainsString('Value', $output);
-        $this->assertStringContainsString(' = ', $output);
+        self::assertStringContainsString('Variable', $output);
+        self::assertStringContainsString('Value', $output);
+        self::assertStringContainsString(' = ', $output);
     }
 }
